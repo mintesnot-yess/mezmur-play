@@ -1,0 +1,266 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>Music App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&amp;display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: "Roboto", sans-serif;
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @media (max-width: 768px) {
+      .mobile-player-controls {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #1e1e1e;
+        padding: 0.5rem;
+        z-index: 50;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#0a0a0a] text-white min-h-screen flex flex-col md:flex-row">
+  <!-- Mobile header -->
+  <header class="md:hidden flex items-center justify-between p-4 bg-[#1e1e1e]">
+    <div class="flex items-center gap-2">
+      <img alt="QIGNET logo orange hexagon with a white background" class="w-6 h-6" height="24" src="https://storage.googleapis.com/a1aa/image/f02b530f-161b-4edf-e15e-70214924f8ef.jpg" width="24"/>
+      <span class="text-gray-300 text-sm">QIGNET</span>
+    </div>
+    <button id="menu-toggle" class="text-gray-300 focus:outline-none">
+      <i class="fas fa-bars text-xl"></i>
+    </button>
+  </header>
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="bg-[#1e1e1e] w-56 flex-col justify-between hidden md:flex fixed md:static h-full z-40">
+    <div>
+      <div class="flex items-center gap-2 px-5 py-6 border-b border-gray-700">
+        <img alt="QIGNET logo orange hexagon with a white background" class="w-6 h-6" height="24" src="https://storage.googleapis.com/a1aa/image/f02b530f-161b-4edf-e15e-70214924f8ef.jpg" width="24"/>
+        <span class="text-gray-300 text-sm">QIGNET</span>
+      </div>
+      <nav class="mt-6 flex flex-col gap-3 px-3 text-gray-300 text-sm">
+        <a class="flex items-center gap-3 bg-gray-600 rounded-md px-4 py-2" href="#">
+          <i class="fas fa-home text-gray-300"></i>
+          Home
+        </a>
+        <a class="flex items-center gap-3 hover:text-white px-4 py-2" href="#">
+          <i class="fas fa-search"></i>
+          Search
+        </a>
+        <a class="flex items-center gap-3 hover:text-white px-4 py-2" href="#">
+          <i class="fas fa-music"></i>
+          Musics
+        </a>
+        <a class="flex items-center gap-3 hover:text-white px-4 py-2" href="#">
+          <i class="far fa-clock"></i>
+          Recently Played
+        </a>
+        <a class="flex items-center gap-3 hover:text-white px-4 py-2" href="#">
+          <i class="far fa-heart"></i>
+          Like Song
+        </a>
+      </nav>
+      <div class="mt-8 flex flex-col gap-4 px-5 text-gray-300 text-sm">
+        <div class="flex items-center gap-3">
+          <img alt="Imagine Dragons artist profile image with blue and black colors" class="w-6 h-6 rounded-full" height="24" src="https://storage.googleapis.com/a1aa/image/2a931769-c1d8-49f7-a042-8b8d37606690.jpg" width="24"/>
+          Imagine Dragons
+        </div>
+        <div class="flex items-center gap-3">
+          <img alt="Rophnan artist profile image with orange and black colors" class="w-6 h-6 rounded-full" height="24" src="https://storage.googleapis.com/a1aa/image/ad631a70-fd33-453c-4b7b-5f7305485eed.jpg" width="24"/>
+          Rophnan
+        </div>
+        <div class="flex items-center gap-3">
+          <img alt="Zara Larsson artist profile image with pink and white colors" class="w-6 h-6 rounded-full" height="24" src="https://storage.googleapis.com/a1aa/image/2d95f02f-4a28-4175-f6bd-60ccbbad10a1.jpg" width="24"/>
+          Zara Larsson
+        </div>
+      </div>
+    </div>
+    <div class="mb-6 px-5 hidden md:block">
+      <div class="relative w-full max-w-xs mx-auto">
+        <img alt="Ariana Grande Position album cover black and white photo of Ariana Grande" class="rounded-md" height="160" src="https://storage.googleapis.com/a1aa/image/4f4b98d6-dedc-438c-e006-25f41aec7207.jpg" width="160"/>
+        <div class="absolute bottom-0 left-0 right-0 bg-black bg-opacity-70 text-xs text-gray-300 text-center py-1 rounded-b-md">
+          Ariana Grande Position
+        </div>
+      </div>
+      <div class="flex items-center justify-center gap-6 mt-2 text-gray-300 text-lg">
+        <button aria-label="Previous" class="focus:outline-none">
+          <i class="fas fa-step-backward"></i>
+        </button>
+        <button aria-label="Play" class="focus:outline-none">
+          <i class="fas fa-play-circle text-3xl"></i>
+        </button>
+        <button aria-label="Next" class="focus:outline-none">
+          <i class="fas fa-step-forward"></i>
+        </button>
+      </div>
+      <div class="flex items-center gap-3 mt-3">
+        <input aria-label="Volume slider" class="w-full h-1 rounded-lg bg-gray-600 accent-orange-500" max="100" min="0" type="range" value="50"/>
+        <button aria-label="Volume" class="focus:outline-none">
+          <i class="fas fa-volume-up"></i>
+        </button>
+        <button aria-label="Like" class="focus:outline-none">
+          <i class="far fa-heart"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="flex-1 p-4 md:p-6 overflow-y-auto mt-16 md:mt-0 mb-20 md:mb-0">
+    <h2 class="text-gray-300 font-semibold text-sm mb-6">NEW RELEASE</h2>
+    
+    <!-- Artists -->
+    <section class="mb-8">
+      <h3 class="text-gray-300 text-base mb-4">Artists</h3>
+      <div class="flex gap-4 overflow-x-auto scrollbar-hide pb-2">
+        <div class="relative min-w-[120px] md:min-w-[160px] rounded-md overflow-hidden">
+          <img alt="Selena Gomeze portrait with red background" class="w-full h-auto" height="120" src="https://storage.googleapis.com/a1aa/image/8fea9cb7-9c4b-4033-657d-e3acfe90896b.jpg" width="160"/>
+          <div class="absolute bottom-0 left-0 bg-black bg-opacity-80 text-gray-300 text-xs md:text-sm px-2 md:px-3 py-1 rounded-tr-md">
+            Selena Gomeze
+          </div>
+        </div>
+        <div class="relative min-w-[120px] md:min-w-[160px] rounded-md overflow-hidden">
+          <img alt="Ariana Grande with red gloves covering eyes" class="w-full h-auto" height="120" src="https://storage.googleapis.com/a1aa/image/ce35f3ba-94c9-485f-12c0-1fed125dfc6a.jpg" width="160"/>
+          <div class="absolute bottom-0 left-0 bg-black bg-opacity-80 text-gray-300 text-xs md:text-sm px-2 md:px-3 py-1 rounded-tr-md">
+            Ariana Grande
+          </div>
+        </div>
+        <div class="relative min-w-[120px] md:min-w-[160px] rounded-md overflow-hidden">
+          <img alt="Dame back view with sunlight and highway background" class="w-full h-auto" height="120" src="https://storage.googleapis.com/a1aa/image/9d350a6b-f41e-4491-03b9-c84af33a0c06.jpg" width="160"/>
+          <div class="absolute bottom-0 left-0 bg-black bg-opacity-80 text-gray-300 text-xs md:text-sm px-2 md:px-3 py-1 rounded-tr-md">
+            Dame
+          </div>
+        </div>
+        <div class="relative min-w-[120px] md:min-w-[160px] rounded-md overflow-hidden">
+          <img alt="Zara Larsson lying on bed in pink room with records on wall" class="w-full h-auto" height="120" src="https://storage.googleapis.com/a1aa/image/0fb0c939-3eb2-4a24-3cf7-a9bea0eb642c.jpg" width="160"/>
+          <div class="absolute bottom-0 left-0 bg-black bg-opacity-80 text-gray-300 text-xs md:text-sm px-2 md:px-3 py-1 rounded-tr-md">
+            Zara Larsson
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- You Favorite Songs -->
+    <section class="mb-8">
+      <h3 class="text-gray-300 text-base mb-4">You Favorite Songs</h3>
+      <div class="flex gap-4 overflow-x-auto scrollbar-hide pb-2">
+        <div class="relative min-w-[240px] md:min-w-[320px] rounded-md overflow-hidden">
+          <img alt="Enemy Imagine Dragons Feat J.I.D album cover with colorful background and band members" class="w-full h-auto" height="160" src="https://storage.googleapis.com/a1aa/image/73df4f5a-f07d-4130-5138-3d73a838a0a5.jpg" width="320"/>
+          <div class="absolute bottom-0 left-0 right-0 bg-black bg-opacity-60 text-gray-300 text-center text-xs md:text-sm py-2">
+            Enemy
+            <br/>
+            Imagine Dragons Feat J.I.D
+          </div>
+        </div>
+        <div class="relative min-w-[240px] md:min-w-[320px] rounded-md overflow-hidden">
+          <img alt="Behon Rophnan album cover with man wearing colorful glasses and blue background" class="w-full h-auto" height="160" src="https://storage.googleapis.com/a1aa/image/c62e4647-0327-43e7-246a-3affac52d70a.jpg" width="320"/>
+          <button aria-label="Play Behon Rophnan" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-gray-300 text-3xl focus:outline-none">
+            <i class="fas fa-play-circle"></i>
+          </button>
+          <div class="absolute bottom-0 left-0 right-0 bg-black bg-opacity-60 text-gray-300 text-center text-xs md:text-sm py-2">
+            Behon
+            <br/>
+            Rophnan
+          </div>
+        </div>
+        <div class="relative min-w-[240px] md:min-w-[320px] rounded-md overflow-hidden">
+          <img alt="Right Here Zara Larsson album cover with woman in blue lighting holding guitar" class="w-full h-auto" height="160" src="https://storage.googleapis.com/a1aa/image/482715d2-5018-4092-f9e7-36373cac3962.jpg" width="320"/>
+          <button aria-label="Play Right Here Zara Larsson" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-gray-300 text-3xl focus:outline-none">
+            <i class="fas fa-play-circle"></i>
+          </button>
+          <div class="absolute bottom-0 left-0 right-0 bg-black bg-opacity-60 text-gray-300 text-center text-xs md:text-sm py-2">
+            Right Here
+            <br/>
+            Zara Larsson
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- For You -->
+    <section>
+      <h3 class="text-gray-300 text-base mb-4">For You</h3>
+      <div class="flex gap-4 overflow-x-auto scrollbar-hide pb-2">
+        <div class="relative min-w-[240px] md:min-w-[320px] rounded-md overflow-hidden">
+          <img alt="Behon Rophnan album cover with man wearing colorful glasses and blue background" class="w-full h-auto" height="160" src="https://storage.googleapis.com/a1aa/image/c62e4647-0327-43e7-246a-3affac52d70a.jpg" width="320"/>
+          <button aria-label="Play Behon Rophnan" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-gray-300 text-3xl focus:outline-none">
+            <i class="fas fa-play-circle"></i>
+          </button>
+        </div>
+        <div class="relative min-w-[240px] md:min-w-[320px] rounded-md overflow-hidden">
+          <img alt="Man in pink suit holding two white rabbits album cover" class="w-full h-auto" height="160" src="https://storage.googleapis.com/a1aa/image/12703555-f32f-4130-ffa3-ea555e236790.jpg" width="320"/>
+          <button aria-label="Play Man in Pink Suit with Two White Rabbits" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-gray-300 text-3xl focus:outline-none">
+            <i class="fas fa-play-circle"></i>
+          </button>
+        </div>
+        <div class="relative min-w-[240px] md:min-w-[320px] rounded-md overflow-hidden">
+          <img alt="Ariana Grande Position album cover black and white photo of Ariana Grande" class="w-full h-auto" height="160" src="https://storage.googleapis.com/a1aa/image/4f4b98d6-dedc-438c-e006-25f41aec7207.jpg" width="320"/>
+          <button aria-label="Play Ariana Grande Position" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-gray-300 text-3xl focus:outline-none">
+            <i class="fas fa-play-circle"></i>
+          </button>
+        </div>
+        <div class="relative min-w-[240px] md:min-w-[320px] rounded-md overflow-hidden">
+          <img alt="Behon Rophnan album cover with man wearing colorful glasses and blue background" class="w-full h-auto" height="160" src="https://storage.googleapis.com/a1aa/image/c62e4647-0327-43e7-246a-3affac52d70a.jpg" width="320"/>
+          <button aria-label="Play Behon Rophnan" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-gray-300 text-3xl focus:outline-none">
+            <i class="fas fa-play-circle"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile player controls (fixed at bottom) -->
+  <div class="mobile-player-controls md:hidden">
+    <div class="flex items-center justify-between px-4 py-2">
+      <div class="flex items-center gap-3">
+        <img alt="Ariana Grande Position album cover black and white photo of Ariana Grande" class="w-10 h-10 rounded-md" src="https://storage.googleapis.com/a1aa/image/4f4b98d6-dedc-438c-e006-25f41aec7207.jpg"/>
+        <div class="text-xs">
+          <div class="text-gray-300">Ariana Grande</div>
+          <div class="text-gray-500">Position</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 text-gray-300">
+        <button aria-label="Play" class="focus:outline-none">
+          <i class="fas fa-play text-xl"></i>
+        </button>
+        <button aria-label="Next" class="focus:outline-none">
+          <i class="fas fa-step-forward"></i>
+        </button>
+      </div>
+    </div>
+    <div class="px-4 pb-2">
+      <input aria-label="Progress slider" class="w-full h-1 rounded-lg bg-gray-600 accent-orange-500" max="100" min="0" type="range" value="30"/>
+    </div>
+  </div>
+
+  <script>
+    // Toggle mobile menu
+    const menuToggle = document.getElementById('menu-toggle');
+    const sidebar = document.getElementById('sidebar');
+    
+    menuToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('hidden');
+      sidebar.classList.toggle('flex');
+    });
+    
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!sidebar.contains(e.target) && e.target !== menuToggle) {
+        sidebar.classList.add('hidden');
+        sidebar.classList.remove('flex');
+      }
+    });
+  </script>
+</body>
+</html>
